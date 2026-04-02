@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Cart - TrendNest</title>
+
+<style>
+@media (max-width: 768px) {
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .total {
+        text-align: center;
+    }
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+
+header {
+    background: #111;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+
+.container {
+    padding: 20px;
+}
+
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+button {
+    padding: 8px 12px;
+    border: none;
+    background: #ff7e5f;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+
+.total {
+    text-align: right;
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+
+.empty {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 1.2rem;
+}
+
+
+.back {
+    display: block;
+    margin: 20px auto;
+    background: black;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Your Cart 🛒</h1>
+</header>
+
+<div class="container" id="cart-container"></div>
+
+<div class="total" id="total"></div>
+
+<button class="back" onclick="goBack()">← Continue Shopping</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart() {
+    let container = document.getElementById("cart-container");
+    let totalDiv = document.getElementById("total");
+    container.innerHTML = "";
+
+    let total = 0;
+
+    if(cart.length === 0){
+        container.innerHTML = "<p class='empty'>Your cart is empty 😢</p>";
+        totalDiv.innerHTML = "";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        if(!item.quantity) item.quantity = 1;
+
+        let div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            <span>${item.name} - ₹${item.price}</span>
+
+            <div>
+                <button onclick="decrease(${index})">-</button>
+                <span> ${item.quantity} </span>
+                <button onclick="increase(${index})">+</button>
+            </div>
+
+            <button onclick="removeItem(${index})">Remove</button>
+        `;
+
+        container.appendChild(div);
+        total += item.price * item.quantity;
+    });
+
+    let delivery = total > 999 ? 0 : 50;
+
+    totalDiv.innerHTML = `
+        Subtotal: ₹${total} <br>
+        Delivery: ₹${delivery} <br>
+        <b>Total: ₹${total + delivery}</b>
+    `;
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+function goBack() {
+    if (document.referrer !== "") {
+        window.history.back();
+    } else {
+        window.location.href = "index.html";
+    }
+}
+function increase(index) {
+    cart[index].quantity++;
+    renderCart();
+}
+
+function decrease(index) {
+    if(cart[index].quantity > 1){
+        cart[index].quantity--;
+    }
+    renderCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+renderCart();
+function checkout() {
+    alert("Order Placed Successfully! 🎉\n(This is a demo website)");
+    localStorage.removeItem("cart");
+    location.reload();
+}
+</script>
+<button onclick="checkout()" style="margin-top:20px;">
+    Proceed to Checkout 💳
+</button>
+</body>
+</html>

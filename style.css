@@ -1,0 +1,196 @@
+:root {
+    --bg: white;
+    --text: black;
+    --card: #fff;
+}
+
+.dark {
+    --bg: #121212;
+    --text: white;
+    --card: #1e1e1e;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+/* NAVBAR */
+header {
+    display: flex;
+    justify-content: space-between;
+    background: #111;
+    color: white;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+#cart-count {
+    margin-left: 10px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 100px;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: white;
+    animation: fadeIn 2s;
+}
+
+.hero button {
+    padding: 12px 25px;
+    border: none;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+/* PRODUCTS */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.product {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.product button {
+    background: #ff7e5f;
+    border: none;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* CONTACT */
+#contact {
+    text-align: center;
+    padding: 40px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: black;
+    color: white;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* SEARCH BAR */
+#search {
+    width: 80%;
+    padding: 10px;
+    margin: 20px auto;
+    display: block;
+}
+
+/* LOADING SCREEN */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    z-index: 999;
+}
+
+/* TOAST */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* MOBILE DESIGN */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block;
+        color: white;
+        margin-top: 10px;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        background: #111;
+    }
+
+    nav a, nav button {
+        margin: 10px 0;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero {
+        padding: 40px;
+    }
+
+    .product-container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+}

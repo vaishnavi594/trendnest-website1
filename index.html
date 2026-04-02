@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendNest - Trendy Fashion for Students</title>
+<meta name="description" content="TrendNest is a student-led fashion store providing trendy and affordable clothing for college students.">
+<link rel="stylesheet" href="style1.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+    <div class="splash-content">
+        <div class="logo-container">
+            <h1 class="splash-logo">TrendNest</h1>
+            <div class="splash-subtitle">Fashion for the Future</div>
+        </div>
+        <div class="loading-spinner"></div>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="nav-header">
+        <div class="nav-container">
+            <h1 class="brand" onclick="goHome()">
+                <span class="brand-icon">🛍️</span>
+                TrendNest
+            </h1>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="goHome()">Home</button>
+                <button class="nav-btn" onclick="goToShop()">Shop</button>
+                <div class="nav-dropdown">
+                    <button class="nav-btn dropdown-toggle">Categories ▼</button>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="filterByCategory('all')">All Products</a>
+                        <a href="#" onclick="filterByCategory('tops')">Tops</a>
+                        <a href="#" onclick="filterByCategory('bottoms')">Bottoms</a>
+                        <a href="#" onclick="filterByCategory('outerwear')">Outerwear</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="nav-btn cart-btn" onclick="goToCart()">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-badge" id="cart-count"></span>
+                </button>
+                <button class="nav-btn wishlist-btn" onclick="goToWishlist()">
+                    <span class="wishlist-icon">❤️</span>
+                    <span class="wishlist-badge" id="wishlist-count"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="home">
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-highlight">Trendy</span> Fashion for
+                    <span class="hero-highlight">Modern</span> Students
+                </h1>
+                <p class="hero-subtitle">
+                    Discover the latest trends in affordable, comfortable clothing designed specifically for college life.
+                    From casual wear to statement pieces, find your perfect style at TrendNest.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Happy Students</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Trendy Products</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4.8★</span>
+                        <span class="stat-label">Customer Rating</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="goToShop()">
+                        <span class="btn-icon">🛍️</span>
+                        Shop Now
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToAbout()">
+                        <span class="btn-icon">ℹ️</span>
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-container">
+                    <img src="otsimages.jpeg" alt="Trendy Fashion" class="hero-main-img">
+                    <div class="floating-card card-1">
+                        <img src="hoodie.webp" alt="Hoodie">
+                        <div class="card-info">
+                            <span class="card-price">₹999</span>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <img src="crop.jpeg" alt="Crop Top">
+                        <div class="card-info">
+                            <span class="card-price">₹399</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose TrendNest?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Budget-Friendly</h3>
+                        <p>Quality fashion that fits your student budget</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Fast Delivery</h3>
+                        <p>Quick delivery across India</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⭐</div>
+                        <h3>Trendy Styles</h3>
+                        <p>Latest fashion trends for modern students</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Student-Led</h3>
+                        <p>Created by students, for students</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About TrendNest</h2>
+                        <p>
+                            TrendNest is a student-led e-commerce startup idea created to provide
+                            trendy, comfortable, and affordable fashion for college students.
+                            We understand that students want to look stylish without spending too much,
+                            so we focus on offering budget-friendly clothing that matches the latest trends.
+                        </p>
+                        <p>
+                            Our goal is to build a platform where fashion meets affordability.
+                            We carefully select products that are high in quality and suitable for everyday wear.
+                            From casual t-shirts to stylish jackets, TrendNest brings everything to one place.
+                        </p>
+                        <p>
+                            In the future, we aim to expand our business through social media marketing,
+                            collaborations with influencers, and fast delivery services across India.
+                        </p>
+                    </div>
+                    <div class="about-image">
+                        <img src="denim.webp" alt="About TrendNest">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- SHOP PAGE -->
+    <section class="page" id="shop">
+        <div class="shop-header">
+            <div class="shop-title">
+                <h2>Shop Our Collection</h2>
+                <p>Discover trendy fashion pieces curated for students</p>
+            </div>
+            <div class="shop-controls">
+                <div class="sort-dropdown">
+                    <select id="sort-select" onchange="sortProducts()">
+                        <option value="default">Sort by: Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILTER TAGS -->
+        <div class="filter-tags">
+            <button class="filter-tag active" onclick="filterByCategory('all')">All</button>
+            <button class="filter-tag" onclick="filterByCategory('tops')">Tops</button>
+            <button class="filter-tag" onclick="filterByCategory('bottoms')">Bottoms</button>
+            <button class="filter-tag" onclick="filterByCategory('outerwear')">Outerwear</button>
+        </div>
+
+        <!-- PRODUCTS GRID -->
+        <div class="products-grid" id="products-container">
+            <div class="product-card" data-category="tops" data-name="Oversized T-Shirt">
+                <div class="product-image">
+                    <img src="otsimages.jpeg" alt="Oversized T-Shirt">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView('Oversized T-Shirt', 499, 'otsimages.jpeg', 'Comfortable oversized t-shirt perfect for casual wear')">👁️</button>
+                    </div>
+                    <div class="product-badge">New</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Oversized T-Shirt</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(24)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹499</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Oversized T-Shirt', 499)">Add to Cart</button>
+                        <button class="btn btn-outline" onclick="toggleWishlist('Oversized T-Shirt', 499, 'otsimages.jpeg')">❤️</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="outerwear" data-name="Hoodie">
+                <div class="product-image">
+                    <img src="hoodie.webp" alt="Hoodie">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView('Hoodie', 999, 'hoodie.webp', 'Cozy hoodie perfect for chilly days')">👁️</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Hoodie</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">(18)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹999</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Hoodie', 999)">Add to Cart</button>
+                        <button class="btn btn-outline" onclick="toggleWishlist('Hoodie', 999, 'hoodie.webp')">❤️</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bottoms" data-name="Cargo Pants">
+                <div class="product-image">
+                    <img src="cargo.jpeg" alt="Cargo Pants">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView('Cargo Pants', 1199, 'cargo.jpeg', 'Stylish cargo pants with multiple pockets')">👁️</button>
+                    </div>
+                    <div class="product-badge">Popular</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Cargo Pants</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(32)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,199</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Cargo Pants', 1199)">Add to Cart</button>
+                        <button class="btn btn-outline" onclick="toggleWishlist('Cargo Pants', 1199, 'cargo.jpeg')">❤️</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tops" data-name="Crop Top">
+                <div class="product-image">
+                    <img src="crop.jpeg" alt="Crop Top">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView('Crop Top', 399, 'crop.jpeg', 'Trendy crop top for a stylish look')">👁️</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Crop Top</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">(15)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹399</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Crop Top', 399)">Add to Cart</button>
+                        <button class="btn btn-outline" onclick="toggleWishlist('Crop Top', 399, 'crop.jpeg')">❤️</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="outerwear" data-name="Denim Jacket">
+                <div class="product-image">
+                    <img src="denim.webp" alt="Denim Jacket">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView('Denim Jacket', 1499, 'denim.webp', 'Classic denim jacket that never goes out of style')">👁️</button>
+                    </div>
+                    <div class="product-badge">Bestseller</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Denim Jacket</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(45)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,499</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('Denim Jacket', 1499)">Add to Cart</button>
+                        <button class="btn btn-outline" onclick="toggleWishlist('Denim Jacket', 1499, 'denim.webp')">❤️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CART PAGE -->
+    <section class="page" id="cart">
+        <div class="cart-header">
+            <h2>Your Shopping Cart</h2>
+            <p class="cart-subtitle">Review your items and proceed to checkout</p>
+        </div>
+
+        <div class="cart-content">
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be rendered here -->
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-card">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total-amount">₹0</span>
+                    </div>
+                    <button class="btn btn-primary checkout-btn" onclick="proceedToCheckout()">
+                        <span class="btn-icon">🔒</span>
+                        Proceed to Checkout
+                    </button>
+                    <button class="btn btn-outline" onclick="goToShop()">
+                        <span class="btn-icon">🛍️</span>
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WISHLIST PAGE -->
+    <section class="page" id="wishlist">
+        <div class="wishlist-header">
+            <h2>My Wishlist</h2>
+            <p class="wishlist-subtitle">Items you've saved for later</p>
+        </div>
+
+        <div class="wishlist-content">
+            <div id="wishlist-container">
+                <!-- Wishlist items will be rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK VIEW MODAL -->
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeQuickView()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-product-image" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modal-product-title"></h3>
+                    <div class="modal-price">
+                        <span id="modal-product-price"></span>
+                    </div>
+                    <p id="modal-product-description"></p>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="modal-add-to-cart">Add to Cart</button>
+                        <button class="btn btn-outline" id="modal-add-to-wishlist">❤️ Add to Wishlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TrendNest</h3>
+                    <p>Fashion for the future. Trendy, affordable clothing for modern students.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="goHome()">Home</a></li>
+                        <li><a href="#" onclick="goToShop()">Shop</a></li>
+                        <li><a href="#" onclick="goToWishlist()">Wishlist</a></li>
+                        <li><a href="#" onclick="goToCart()">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TrendNest. All rights reserved. Made with ❤️ for students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
